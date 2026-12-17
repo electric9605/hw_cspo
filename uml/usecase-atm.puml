@@ -1,0 +1,19 @@
+@startuml
+left to right direction
+actor Клиент as C
+rectangle "Банкомат" {
+ usecase "Посмотреть баланс" as View
+ usecase "Снять наличные" as Cash
+ usecase "Проверить ПИН-код" as Pin
+ usecase "Проверить остаток на счёте" as Balance
+ usecase "Проверить наличие купюр" as Notes
+ usecase "Напечатать чек" as Receipt
+}
+C -- View
+C -- Cash
+View ..> Pin : <<include>>
+Cash ..> Pin : <<include>>
+Cash ..> Balance : <<include>>
+Cash ..> Notes : <<include>>
+Receipt ..> Cash : <<extend>>\n[клиент запросил чек]
+@enduml
